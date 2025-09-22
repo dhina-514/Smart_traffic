@@ -1,0 +1,294 @@
+.live-surveillance {
+  padding: 24px;
+  background: #0f1419;
+  min-height: 100vh;
+  color: white;
+}
+
+.surveillance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2a3441;
+}
+
+.header-content h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.header-content p {
+  font-size: 14px;
+  color: #8b949e;
+  margin: 0;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(22, 163, 74, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #16a34a;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.live-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #16a34a;
+}
+
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+}
+
+.camera-feed {
+  background: #1c2128;
+  border: 1px solid #2a3441;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.camera-feed:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.camera-header {
+  padding: 16px 20px;
+  background: #21262d;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #2a3441;
+}
+
+.camera-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.camera-info p {
+  font-size: 13px;
+  color: #8b949e;
+  margin: 0;
+}
+
+.camera-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.quality-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.quality-badge.fhd {
+  background: #1f6feb;
+  color: white;
+}
+
+.quality-badge.hd {
+  background: #656d76;
+  color: white;
+}
+
+.quality-badge.uhd {
+  background: #7c3aed;
+  color: white;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge.online {
+  background: #16a34a;
+  color: white;
+}
+
+.status-badge.offline {
+  background: #dc2626;
+  color: white;
+}
+
+.status-badge.maintenance {
+  background: #eab308;
+  color: black;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: #0d1117;
+  overflow: hidden;
+}
+
+.surveillance-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0d1117;
+}
+
+.surveillance-video::-webkit-media-controls {
+  background: rgba(13, 17, 23, 0.9);
+}
+
+.status-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0d1117;
+}
+
+.status-overlay.maintenance {
+  background: linear-gradient(135deg, #0d1117 0%, #1c2128 100%);
+}
+
+.status-overlay.offline {
+  background: linear-gradient(135deg, #0d1117 0%, #21262d 100%);
+}
+
+.status-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+.status-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.status-subtext {
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.status-overlay.maintenance .status-text {
+  color: #eab308;
+}
+
+.status-overlay.offline .status-text {
+  color: #dc2626;
+}
+
+.camera-stats {
+  padding: 16px 20px;
+  background: #1c2128;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #8b949e;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Loading animation for video */
+.surveillance-video::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 2px solid #2a3441;
+  border-top-color: #1f6feb;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .camera-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .surveillance-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .live-surveillance {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .camera-stats {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .stat-item {
+    flex: 1;
+    min-width: 80px;
+  }
+}

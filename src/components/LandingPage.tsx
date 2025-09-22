@@ -11,7 +11,9 @@ import {
   Mail,
   MessageCircle,
   Star,
-  CheckCircle
+  CheckCircle,
+  AlertTriangle,
+  BookOpen
 } from 'lucide-react';
 
 interface LandingPageProps {
@@ -65,6 +67,69 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
     '24/7 system monitoring'
   ];
 
+  const trafficRules = [
+    {
+      category: 'Speed Limits',
+      icon: AlertTriangle,
+      rules: [
+        'City roads: Maximum 50 km/h unless otherwise specified',
+        'School zones: Maximum 25 km/h during school hours',
+        'Highways: 100 km/h for cars, 80 km/h for heavy vehicles',
+        'Residential areas: Maximum 40 km/h'
+      ]
+    },
+    {
+      category: 'Traffic Signals',
+      icon: Shield,
+      rules: [
+        'Come to complete stop at red lights - no turning unless sign permits',
+        'Proceed with caution on yellow - stop if safe to do so',
+        'Green means go, but yield to pedestrians and clearing traffic',
+        'Follow traffic police directions over signals when present'
+      ]
+    },
+    {
+      category: 'Lane Discipline',
+      icon: Camera,
+      rules: [
+        'Stay in your designated lane - no weaving between lanes',
+        'Use indicators at least 30 meters before changing lanes',
+        'Overtake only from the right side on highways',
+        'Keep left lane free for emergency vehicles and faster traffic'
+      ]
+    },
+    {
+      category: 'Parking Rules',
+      icon: MapPin,
+      rules: [
+        'No parking in no-parking zones, bus stops, or crosswalks',
+        'Park only in designated parking areas',
+        'Do not block traffic flow or emergency access routes',
+        'Maintain 15-meter distance from traffic signals when parking'
+      ]
+    },
+    {
+      category: 'Safety Requirements',
+      icon: Users,
+      rules: [
+        'Seat belts mandatory for all passengers',
+        'Helmets compulsory for two-wheeler riders and passengers',
+        'No mobile phone use while driving (hands-free permitted)',
+        'Valid driving license and vehicle documents must be carried'
+      ]
+    },
+    {
+      category: 'Prohibited Actions',
+      icon: BarChart3,
+      rules: [
+        'No driving under influence of alcohol or drugs',
+        'No rash or negligent driving',
+        'No honking in silence zones (hospitals, schools, courts)',
+        'No modifications that alter vehicle safety features'
+      ]
+    }
+  ];
+
   const renderSection = () => {
     switch (activeSection) {
       case 'home':
@@ -75,12 +140,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
               <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-teal-50 dark:from-gray-800 dark:to-gray-900 -skew-y-1 transform origin-top-right"></div>
               <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center">
-                  <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                  {/* Enhanced TrafficAdmin Branding */}
+                  <div className="mb-8">
+                    <h1 className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4">
+                      <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-teal-600 bg-clip-text text-transparent">
+                        Traffic
+                      </span>
+                      <span className="bg-gradient-to-r from-teal-600 via-green-600 to-blue-600 bg-clip-text text-transparent">
+                        Admin
+                      </span>
+                    </h1>
+                    <div className="h-1 w-32 bg-gradient-to-r from-blue-600 to-teal-600 mx-auto rounded-full mb-6"></div>
+                  </div>
+                  
+                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
                     Smart Traffic
                     <span className="block bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
                       Management System
                     </span>
-                  </h1>
+                  </h2>
                   <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                     Revolutionary AI-powered platform for monitoring, analyzing, and managing urban traffic flow 
                     with real-time surveillance and intelligent emergency response systems.
@@ -88,7 +166,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <button
                       onClick={onLogin}
-                      className="bg-gradient-to-r from-blue-600 to-teal-600 text-white px-8 py-4 rounded-lg hover:from-blue-700 hover:to-teal-700 transition-all duration-200 transform hover:scale-105 flex items-center justify-center space-x-2 text-lg font-semibold"
+                      className="bg-gradient-to-r from-blue-600 to-teal-600 text-white px-8 py-4 rounded-lg hover:from-blue-700 hover:to-teal-700 transition-all duration-200 transform hover:scale-105 flex items-center justify-center space-x-2 text-lg font-semibold shadow-lg hover:shadow-xl"
                     >
                       <span>Access Dashboard</span>
                       <ArrowRight className="w-5 h-5" />
@@ -139,7 +217,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           <section className="py-16">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-12">
-                <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">About TrafficAdmin</h2>
+                <h2 className="text-5xl font-black mb-4">
+                  <span className="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
+                    About TrafficAdmin
+                  </span>
+                </h2>
                 <p className="text-xl text-gray-600 dark:text-gray-400">
                   Next-generation traffic management platform designed for Indian metropolitan cities
                 </p>
@@ -184,7 +266,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           <section className="py-16">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-12">
-                <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">Our Services</h2>
+                <h2 className="text-5xl font-black mb-4">
+                  <span className="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
+                    Our Services
+                  </span>
+                </h2>
                 <p className="text-xl text-gray-600 dark:text-gray-400">
                   Comprehensive traffic management solutions for modern cities
                 </p>
@@ -225,7 +311,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           <section className="py-16">
             <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-12">
-                <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">Feedback & Suggestions</h2>
+                <h2 className="text-5xl font-black mb-4">
+                  <span className="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
+                    Feedback & Suggestions
+                  </span>
+                </h2>
                 <p className="text-xl text-gray-600 dark:text-gray-400">
                   Help us improve TrafficAdmin with your valuable feedback
                 </p>
@@ -241,7 +331,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleFeedbackSubmit} className="space-y-6">
+                  <div className="space-y-6">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         Name *
@@ -285,87 +375,110 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                     </div>
                     
                     <button
-                      type="submit"
+                      onClick={handleFeedbackSubmit}
                       className="w-full bg-gradient-to-r from-blue-600 to-teal-600 text-white py-3 px-4 rounded-lg hover:from-blue-700 hover:to-teal-700 transition-colors font-semibold"
                     >
                       Submit Feedback
                     </button>
-                  </form>
+                  </div>
                 )}
               </div>
             </div>
           </section>
         );
 
-      case 'contact':
+      case 'rules':
         return (
           <section className="py-16">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-12">
-                <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">Contact & Support</h2>
-                <p className="text-xl text-gray-600 dark:text-gray-400">
-                  Get in touch with our technical support team
+                <h2 className="text-5xl font-black mb-4">
+                  <span className="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
+                    Traffic Rules & Regulations
+                  </span>
+                </h2>
+                <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
+                  Essential traffic rules every citizen must follow for safer roads
                 </p>
+                <div className="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg p-4 max-w-2xl mx-auto">
+                  <div className="flex items-center justify-center space-x-2 text-orange-800 dark:text-orange-200">
+                    <BookOpen className="w-5 h-5" />
+                    <span className="font-semibold">Following these rules is mandatory under the Motor Vehicle Act</span>
+                  </div>
+                </div>
               </div>
               
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 border border-gray-200 dark:border-gray-700">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Technical Support</h3>
-                  <div className="space-y-4">
-                    <div className="flex items-center space-x-3">
-                      <Phone className="w-5 h-5 text-blue-600" />
-                      <div>
-                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">24/7 Support Hotline</p>
-                        <p className="text-gray-900 dark:text-white font-semibold">+91 1800-TRAFFIC</p>
+                {trafficRules.map((category, index) => {
+                  const Icon = category.icon;
+                  return (
+                    <div key={index} className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow">
+                      <div className="flex items-center space-x-3 mb-4">
+                        <div className="inline-flex items-center justify-center w-10 h-10 bg-gradient-to-r from-blue-600 to-teal-600 text-white rounded-lg">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-white">{category.category}</h3>
                       </div>
+                      <ul className="space-y-3">
+                        {category.rules.map((rule, ruleIndex) => (
+                          <li key={ruleIndex} className="flex items-start space-x-3">
+                            <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{rule}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    
-                    <div className="flex items-center space-x-3">
-                      <Mail className="w-5 h-5 text-blue-600" />
-                      <div>
-                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Email Support</p>
-                        <p className="text-gray-900 dark:text-white font-semibold">support@trafficadmin.gov.in</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center space-x-3">
-                      <MessageCircle className="w-5 h-5 text-blue-600" />
-                      <div>
-                        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Live Chat</p>
-                        <p className="text-gray-900 dark:text-white font-semibold">Available 24/7 in dashboard</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  );
+                })}
+              </div>
 
-                <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 border border-gray-200 dark:border-gray-700">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Office Locations</h3>
-                  <div className="space-y-6">
-                    <div>
-                      <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Headquarters - Delhi</h4>
-                      <p className="text-gray-600 dark:text-gray-400 text-sm">
-                        Ministry of Road Transport & Highways<br />
-                        Transport Bhavan, Parliament Street<br />
-                        New Delhi - 110001
-                      </p>
-                    </div>
-                    
-                    <div>
-                      <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Regional Office - Bangalore</h4>
-                      <p className="text-gray-600 dark:text-gray-400 text-sm">
-                        Electronics City Phase 1<br />
-                        Bangalore, Karnataka - 560100
-                      </p>
+              {/* Important Notice */}
+              <div className="mt-12 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6">
+                <div className="flex items-start space-x-3">
+                  <AlertTriangle className="w-6 h-6 text-red-600 dark:text-red-400 mt-1 flex-shrink-0" />
+                  <div>
+                    <h3 className="text-lg font-bold text-red-800 dark:text-red-200 mb-2">Important Notice</h3>
+                    <p className="text-red-700 dark:text-red-300 mb-4">
+                      Violation of traffic rules may result in penalties, license suspension, or legal action. 
+                      Our AI-powered surveillance system actively monitors and records traffic violations.
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                      <div className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-red-200 dark:border-red-700">
+                        <span className="font-semibold text-gray-900 dark:text-white">Speeding:</span>
+                        <span className="block text-gray-600 dark:text-gray-300">₹1,000 - ₹2,000 fine</span>
+                      </div>
+                      <div className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-red-200 dark:border-red-700">
+                        <span className="font-semibold text-gray-900 dark:text-white">Signal Jumping:</span>
+                        <span className="block text-gray-600 dark:text-gray-300">₹1,000 fine + 6 months suspension</span>
+                      </div>
+                      <div className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-red-200 dark:border-red-700">
+                        <span className="font-semibold text-gray-900 dark:text-white">Drunk Driving:</span>
+                        <span className="block text-gray-600 dark:text-gray-300">₹10,000 fine + imprisonment</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
-                <h3 className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-2">System Status</h3>
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                  <span className="text-blue-800 dark:text-blue-200">All systems operational - 99.9% uptime</span>
+              {/* Emergency Contacts */}
+              <div className="mt-8 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-6">
+                <h3 className="text-lg font-bold text-green-800 dark:text-green-200 mb-4 flex items-center">
+                  <Phone className="w-5 h-5 mr-2" />
+                  Emergency Contacts
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                  <div className="text-center">
+                    <span className="font-bold text-2xl text-green-700 dark:text-green-300 block">100</span>
+                    <span className="text-green-600 dark:text-green-400">Police Emergency</span>
+                  </div>
+                  <div className="text-center">
+                    <span className="font-bold text-2xl text-green-700 dark:text-green-300 block">108</span>
+                    <span className="text-green-600 dark:text-green-400">Medical Emergency</span>
+                  </div>
+                  <div className="text-center">
+                    <span className="font-bold text-2xl text-green-700 dark:text-green-300 block">103</span>
+                    <span className="text-green-600 dark:text-green-400">Traffic Helpline</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -380,7 +493,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 pt-16">
       {/* Navigation */}
-      <nav className="sticky top-0 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 z-10">
+      <nav className="sticky top-16 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 z-10 backdrop-blur-sm bg-white/90 dark:bg-gray-900/90">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-center space-x-8 py-4">
             {[
@@ -388,15 +501,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
               { id: 'about', label: 'About' },
               { id: 'services', label: 'Services' },
               { id: 'feedback', label: 'Feedback' },
-              { id: 'contact', label: 'Contact' },
+              { id: 'rules', label: 'Rules' },
             ].map((item) => (
               <button
                 key={item.id}
                 onClick={() => setActiveSection(item.id)}
-                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
                   activeSection === item.id
-                    ? 'bg-blue-600 text-white'
-                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
+                    ? 'bg-gradient-to-r from-blue-600 to-teal-600 text-white shadow-lg transform scale-105'
+                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800'
                 }`}
               >
                 {item.label}
@@ -415,10 +528,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
       <footer className="bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent mb-4">
-              TrafficAdmin
+            <h3 className="text-4xl font-black mb-2">
+              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-teal-600 bg-clip-text text-transparent">
+                TrafficAdmin
+              </span>
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
+            <p className="text-gray-600 dark:text-gray-400 mb-6 text-lg font-medium">
               Smart Traffic Management for Safer Cities
             </p>
             <div className="flex justify-center space-x-6 mb-6">

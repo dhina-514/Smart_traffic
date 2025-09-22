@@ -8,15 +8,16 @@ import { LogProvider } from './contexts/LogContext';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
-import { Reports } from './components/Reports';
+import Reports from './components/Reports.tsx'
 import { LiveSurveillance } from './components/LiveSurveillance';
 import { TrafficMap } from './components/TrafficMap';
 import { Analytics } from './components/Analytics';
-import { Logs } from './components/Logs';
+import { SystemLogs } from './components/Logs';
 import { LandingPage } from './components/LandingPage';
 import { AuthPage } from './components/AuthPage';
 import { EmergencyAlert } from './components/EmergencyAlert';
 import { NotificationToast } from './components/NotificationToast';
+import AICommandCenter from './components/AICommandCenter';
 
 const AppContent: React.FC = () => {
   const { isAuthenticated } = useAuth();
@@ -39,6 +40,24 @@ const AppContent: React.FC = () => {
     switch (activeView) {
       case 'dashboard':
         return <Dashboard />;
+      case 'ai-command':
+        return (
+          <div className="h-full overflow-auto bg-gray-50 dark:bg-gray-900">
+            <div className="p-6 min-h-full">
+              <div className="max-w-7xl mx-auto">
+                <div className="mb-6">
+                  <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                    AI Traffic Management
+                  </h1>
+                  <p className="text-gray-600 dark:text-gray-400 mt-1">
+                    Machine learning powered traffic optimization and predictions
+                  </p>
+                </div>
+                <AICommandCenter />
+              </div>
+            </div>
+          </div>
+        );
       case 'reports':
         return <Reports />;
       case 'surveillance':
@@ -48,7 +67,7 @@ const AppContent: React.FC = () => {
       case 'analytics':
         return <Analytics />;
       case 'logs':
-        return <Logs />;
+        return <SystemLogs />;
       default:
         return <Dashboard />;
     }
@@ -57,7 +76,7 @@ const AppContent: React.FC = () => {
   if (!isAuthenticated && showAuth) {
     return (
       <div className="pt-16">
-        <Header />
+        {/* <Header /> */}
         <AuthPage />
       </div>
     );
@@ -76,8 +95,10 @@ const AppContent: React.FC = () => {
     <div className="flex h-screen bg-gray-50 dark:bg-gray-900 pt-16">
       <Header />
       <Sidebar activeView={activeView} onViewChange={setActiveView} />
-      <main className="flex-1 overflow-hidden">
-        {renderView()}
+      <main className="flex-1 overflow-auto">
+        <div className="h-full">
+          {renderView()}
+        </div>
       </main>
       <EmergencyAlert />
       <NotificationToast />

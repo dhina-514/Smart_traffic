@@ -26,38 +26,74 @@ export const TrafficMap: React.FC = () => {
   const [trafficLights] = useState<TrafficLight[]>([
     {
       id: '1',
-      name: 'MG Road Junction',
-      position: [12.9716, 77.5946],
+      name: 'Bhubaneswar - Rajmahal Square',
+      position: [20.2961, 85.8245],
       status: 'green',
-      vehicleCount: 45,
+      vehicleCount: 62,
       lastUpdated: '2 mins ago',
       cameraFeed: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
     },
     {
       id: '2',
-      name: 'Connaught Place',
-      position: [28.6315, 77.2167],
+      name: 'Cuttack - Badambadi Junction',
+      position: [20.4625, 85.8828],
       status: 'red',
-      vehicleCount: 78,
+      vehicleCount: 89,
       lastUpdated: '1 min ago',
       cameraFeed: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
     },
     {
       id: '3',
-      name: 'Marine Drive',
-      position: [18.9435, 72.8231],
+      name: 'Rourkela - Civic Center',
+      position: [22.2604, 84.8536],
       status: 'yellow',
-      vehicleCount: 32,
+      vehicleCount: 45,
       lastUpdated: '3 mins ago',
       cameraFeed: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
     },
     {
       id: '4',
-      name: 'Park Street',
-      position: [22.5448, 88.3426],
+      name: 'Berhampur - Gandhi Nagar',
+      position: [19.3149, 84.7941],
       status: 'green',
-      vehicleCount: 56,
+      vehicleCount: 38,
       lastUpdated: '1 min ago',
+      cameraFeed: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+    },
+    {
+      id: '5',
+      name: 'Sambalpur - Khetrajpur Road',
+      position: [21.4669, 83.9812],
+      status: 'red',
+      vehicleCount: 54,
+      lastUpdated: '4 mins ago',
+      cameraFeed: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+    },
+    {
+      id: '6',
+      name: 'Puri - Grand Road Junction',
+      position: [19.8135, 85.8312],
+      status: 'green',
+      vehicleCount: 71,
+      lastUpdated: '2 mins ago',
+      cameraFeed: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+    },
+    {
+      id: '7',
+      name: 'Balasore - Station Square',
+      position: [21.4942, 86.9336],
+      status: 'yellow',
+      vehicleCount: 29,
+      lastUpdated: '5 mins ago',
+      cameraFeed: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+    },
+    {
+      id: '8',
+      name: 'Jeypore - Main Road',
+      position: [18.8563, 82.5684],
+      status: 'green',
+      vehicleCount: 33,
+      lastUpdated: '3 mins ago',
       cameraFeed: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
     }
   ]);
@@ -90,15 +126,15 @@ export const TrafficMap: React.FC = () => {
   return (
     <div className="h-full bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden">
       <div className="p-4 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white">Traffic Management Map</h2>
+        <h2 className="text-xl font-bold text-gray-900 dark:text-white">Odisha Traffic Management Map</h2>
         <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-          Real-time traffic light status across major Indian cities
+          Real-time traffic light status across major cities in Odisha
         </p>
       </div>
 
       <MapContainer
-        center={[20.5937, 78.9629]} // Center of India
-        zoom={5}
+        center={[20.5, 84.5]} // Center of Odisha
+        zoom={7}
         style={{ height: 'calc(100vh - 200px)', width: '100%' }}
       >
         <TileLayer

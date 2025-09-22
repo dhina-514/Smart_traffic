@@ -23,12 +23,15 @@ interface SystemStats {
 }
 
 export const Dashboard: React.FC = () => {
-  const { emergencies, activeEmergencies } = useEmergency();
+  const { activeEmergencies } = useEmergency();
   const { addNotification } = useNotification();
   const { addLog } = useLog();
   const { user } = useAuth();
   const [aiMode, setAiMode] = useState(true);
   const [showModeConfirm, setShowModeConfirm] = useState(false);
+  const [showEmergencyAlert, setShowEmergencyAlert] = useState(false);
+  const [showAutoAlert, setShowAutoAlert] = useState(false);
+  const [alertTimer, setAlertTimer] = useState(120);
   const [stats, setStats] = useState<SystemStats>({
     totalIntersections: 245,
     activeEmergencies: 0,
@@ -45,6 +48,24 @@ export const Dashboard: React.FC = () => {
     }));
   }, [activeEmergencies]);
 
+  // Timer for alerts
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if ((showEmergencyAlert || showAutoAlert) && alertTimer > 0) {
+      interval = setInterval(() => {
+        setAlertTimer(prev => {
+          if (prev <= 1) {
+            setShowEmergencyAlert(false);
+            setShowAutoAlert(false);
+            return 120;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [showEmergencyAlert, showAutoAlert, alertTimer]);
+
   const handleModeToggle = () => {
     setShowModeConfirm(true);
   };
@@ -53,6 +74,17 @@ export const Dashboard: React.FC = () => {
     const newMode = !aiMode;
     setAiMode(newMode);
     setShowModeConfirm(false);
+    
+    // Show alerts based on mode switch
+    if (!newMode) { // Switching to Manual
+      setShowEmergencyAlert(true);
+      setShowAutoAlert(false);
+      setAlertTimer(120);
+    } else { // Switching to AI/Auto
+      setShowAutoAlert(true);
+      setShowEmergencyAlert(false);
+      setAlertTimer(120);
+    }
     
     // Add notification
     addNotification({
@@ -83,6 +115,70 @@ export const Dashboard: React.FC = () => {
 
   return (
     <div className="p-6 space-y-6">
+      {/* Auto Mode Alert - appears when switching to AI mode */}
+      {showAutoAlert && (
+        <div className="bg-green-600 text-white p-6 rounded-lg shadow-lg border-2 border-green-700 mb-6">
+          <div className="flex items-center justify-center mb-4">
+            <CheckCircle className="w-8 h-8 mr-3" />
+            <h2 className="text-2xl font-bold">AI MODE ACTIVE</h2>
+          </div>
+          
+          <div className="text-center space-y-3">
+            <div className="flex items-center justify-center space-x-2">
+              <span className="text-lg font-semibold">ALL TRAFFIC SIGNALS: AI OPTIMIZED</span>
+              <div className="w-4 h-4 bg-green-400 rounded-full animate-pulse"></div>
+            </div>
+            
+            <div className="text-xl font-bold">
+              Time Remaining: {alertTimer} seconds
+            </div>
+            
+            <div className="text-sm bg-green-700 p-3 rounded">
+              Smart optimization enabled • Dynamic traffic flow • All intersections AI controlled
+            </div>
+            
+            <button
+              onClick={() => setShowAutoAlert(false)}
+              className="mt-4 bg-white text-green-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+            >
+              Acknowledge Alert
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Emergency Alert - appears when switching to manual mode */}
+      {showEmergencyAlert && (
+        <div className="bg-red-600 text-white p-6 rounded-lg shadow-lg border-2 border-red-700 mb-6">
+          <div className="flex items-center justify-center mb-4">
+            <AlertTriangle className="w-8 h-8 mr-3" />
+            <h2 className="text-2xl font-bold">MANUAL MODE ACTIVE</h2>
+          </div>
+          
+          <div className="text-center space-y-3">
+            <div className="flex items-center justify-center space-x-2">
+              <span className="text-lg font-semibold">ALL TRAFFIC SIGNALS: MANUAL CONTROL</span>
+              <div className="w-4 h-4 bg-red-400 rounded-full animate-pulse"></div>
+            </div>
+            
+            <div className="text-xl font-bold">
+              Time Remaining: {alertTimer} seconds
+            </div>
+            
+            <div className="text-sm bg-red-700 p-3 rounded">
+              AI optimization disabled • Manual override active • All intersections require operator control
+            </div>
+            
+            <button
+              onClick={() => setShowEmergencyAlert(false)}
+              className="mt-4 bg-white text-red-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+            >
+              Acknowledge Alert
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Header with AI/Manual Toggle */}
       <div className="flex justify-between items-center">
         <div>
@@ -94,18 +190,6 @@ export const Dashboard: React.FC = () => {
           <span className={`text-sm font-medium ${aiMode ? 'text-gray-500 dark:text-gray-400' : 'text-blue-600 dark:text-blue-400'}`}>
             Manual
           </span>
-          <button
-            onClick={() => setAiMode(!aiMode)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              aiMode ? 'bg-blue-600' : 'bg-gray-300 dark:bg-gray-600'
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                aiMode ? 'translate-x-6' : 'translate-x-1'
-              }`}
-            />
-          </button>
           <button
             onClick={handleModeToggle}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
